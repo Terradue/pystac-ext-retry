@@ -41,6 +41,6 @@ jobs:
       uses: actions/setup-python@v7.1.0
       with:
         python-version: 3.x
-    - run: pip install hatch==1.14.0
+    - run: pip install hatch==1.18.2
     - run: hatch run docs:build
     - run: hatch run docs:mkdocs gh-deploy --strict --force
