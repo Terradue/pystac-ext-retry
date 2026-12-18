@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://terradue.github.io/retry-stac-extension/v0.1.0/schema.json#",
+  "title": "Retry Extension",
+  "description": "STAC Retry Extension for STAC Items.",
+  "type": "object",
+  "required": [
+    "stac_extensions",
+    "type",
+    "properties"
+  ],
+  "properties": {
+    "stac_extensions": {
+      "type": "array",
+      "contains": {
+        "const": "https://terradue.github.io/retry-stac-extension/v0.1.0/schema.json"
+      }
+    },
+    "type": {
+      "const": "Feature"
+    },
+    "properties": {
+      "$ref": "#/definitions/fields"
+    }
+  },
+  "definitions": {
+    "fields": {
+      "type": "object",
+      "properties": {
+        "retry:attempt_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of ordering attempts allowed during the current ordering lifecycle."
+        },
+        "retry:attempt_number": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of ordering attempts initiated during the current ordering lifecycle, including the current attempt when one is in progress."
+        }
+      },
+      "patternProperties": {
+        "^(?!retry:)": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}
