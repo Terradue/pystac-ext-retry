@@ -1,5 +1,5 @@
 <!--
-Copyright {{ copyright_year }} Terradue
+Copyright 2026 Terradue
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -16,9 +16,6 @@ limitations under the License.
 
 # How-to guides
 
-How-to guides are task-oriented recipes. Each page should help an already-oriented user complete one specific task.
-
-Available guides:
-
-- [Install](install.md)
-- [Use the CLI](use-cli.md)
+- [Install](install.md) the package and optional validation support.
+- [Use and validate retry metadata](use-retry.md) on an existing Item.
+- [Run tests and build documentation](testing.md) before contributing changes.

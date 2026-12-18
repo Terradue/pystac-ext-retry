@@ -16,20 +16,53 @@ limitations under the License.
 
 # First steps
 
-In this tutorial, you will install `pystac-ext-retry` and run the command-line entry point.
+Install the package using the [installation guide](../how-to/install.md).
+This tutorial uses the Python API; the package does not provide a CLI.
 
-## Install
+## Create an Item and register the extension
 
-```bash
-pip install pystac-ext-retry
+```python
+from datetime import UTC, datetime
+
+import pystac
+from pystac.extentions.retry import RetryExtension
+
+item = pystac.Item("order-001", None, None, datetime(2026, 1, 1, tzinfo=UTC), {})
+retry = RetryExtension.ext(item, add_if_missing=True)
+retry.apply(attempt_limit=3, attempt_number=0)
+
+assert RetryExtension.has_extension(item)
+assert retry.attempt_limit == 3
 ```
 
-## Run
+Registration adds the schema URI to `item.stac_extensions`. Calling
+`RetryExtension.ext(item)` without registration raises
+`pystac.ExtensionNotImplemented`.
 
-```bash
-pystac --version
+## Record an attempt
+
+```python
+retry.attempt_number = 1
+assert item.properties["retry:attempt_number"] == 1
+
+retry.apply(attempt_number=2)
+assert retry.attempt_limit == 3
 ```
 
-## Next step
+The wrapper updates the Item's properties directly. `apply()` preserves fields
+that are not supplied. Your application is responsible for updating the count
+when it initiates an ordering attempt.
 
-Move to the how-to guides when you need to complete a specific operational task.
+## Serialize and restore
+
+```python
+import json
+
+serialized = json.dumps(item.to_dict())
+restored_item = pystac.Item.from_dict(json.loads(serialized))
+restored_retry = RetryExtension.ext(restored_item)
+assert restored_retry.attempt_number == 2
+assert restored_retry.attempt_limit == 3
+```
+
+Continue with [validation and field removal](../how-to/use-retry.md).
