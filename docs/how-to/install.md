@@ -16,16 +16,32 @@ limitations under the License.
 
 # Install
 
+Python 3.11 or newer and PySTAC 1.16.1 or newer (below 2.0) are required.
+
 ## From PyPI
 
 ```bash
 pip install pystac-ext-retry
 ```
 
+To validate Items against JSON Schema, install PySTAC's validation extra:
+
+```bash
+pip install "pystac[validation]>=1.16.1,<2"
+```
+
 ## From source
 
 ```bash
-git clone 
+git clone https://github.com/Terradue/pystac-ext-retry.git
 cd pystac-ext-retry
-hatch env create
+pip install -e ".[test]"
 ```
+
+Check the extension import:
+
+```bash
+python -c "from pystac.extentions.retry import RetryExtension; print(RetryExtension.get_schema_uri())"
+```
+
+For Hatch commands, see [testing and documentation](testing.md).

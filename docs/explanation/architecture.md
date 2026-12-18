@@ -16,12 +16,35 @@ limitations under the License.
 
 # Architecture
 
-`pystac-ext-retry` follows a conventional Python package layout:
+## A wrapper around PySTAC Items
 
-```text
-src/pystac/
-tests/
-docs/
-```
+`RetryExtension` uses PySTAC's `PropertiesExtension` and
+`ExtensionManagementMixin`. It keeps a reference to the Item's properties, so
+attribute assignments immediately update the Item. Retry metadata survives
+PySTAC serialization and cloning. Changes to a cloned Item do not affect the
+original.
 
-The project uses Hatch for packaging, testing environments, and build orchestration. Documentation is organized according to Diátaxis so that learning, task completion, lookup, and conceptual understanding remain separated.
+The extension records ordering metadata. It does not execute retries, schedule
+work, increment counters automatically, or enforce an application's retry policy.
+
+## Schema validation
+
+The schema defines optional integer fields: an attempt limit of at least 1 and
+an attempt count of at least 0. It does not constrain the attempt count to be
+less than or equal to the limit. Applications decide how to act on those values.
+
+Property assignment preserves JSON values; validation happens through PySTAC's
+validator. This separates metadata updates from checking the complete Item and
+its registered schemas. Explicit null and a missing field are distinct: null is
+invalid for these fields, while omission is allowed.
+
+## Generated implementation
+
+`src/pystac/extentions/retry.py` is generated code. Change the authoritative
+schema or generator configuration and regenerate to change its contract; do not
+edit generated classes by hand. The current repository Taskfile does not define
+a model-generation task.
+
+The package extends the installed PySTAC namespace. Its current module path is
+`pystac.extentions.retry`. The unit tests import that path directly and exercise
+real PySTAC Items and validation, using a local retry schema fixture.

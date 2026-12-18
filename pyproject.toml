@@ -123,6 +123,17 @@ testv = "pytest --verbose {args:tests}"
 test-cov = "pytest --cov=pystac --cov-report=term-missing --cov-report=xml:coverage.xml {args:tests}"
 test-show-setup = "pytest --setup-show {args:tests}"
 
+[tool.hatch.envs.docs]
+dependencies = [
+  "mkdocs==1.6.1",
+  "mkdocs-material==9.8.1",
+  "mkdocstrings[python]==1.0.8",
+]
+
+[tool.hatch.envs.docs.scripts]
+build = "mkdocs build --strict {args}"
+serve = "mkdocs serve {args}"
+
 [[tool.hatch.envs.test.matrix]]
 python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 

@@ -16,6 +16,31 @@ limitations under the License.
 
 # API reference
 
-::: pystac
+Import `RetryExtension` from `pystac.extentions.retry`.
 
-::: pystac.cli
+## Schema fields
+
+| Python attribute | Item property | Allowed schema value |
+| --- | --- | --- |
+| `attempt_limit` | `retry:attempt_limit` | Integer ≥ 1 |
+| `attempt_number` | `retry:attempt_number` | Integer ≥ 0 |
+
+Both attributes return `None` when absent. Assigning `None` removes a field.
+`attempt_number` includes the current attempt when one is in progress.
+
+The schema URI is
+`https://terradue.github.io/retry-stac-extension/v0.1.0/schema.json`.
+
+## RetryExtension
+
+::: retry.RetryExtension
+    options:
+      members:
+        - ext
+        - get_schema_uri
+        - has_extension
+        - apply
+        - attempt_limit
+        - attempt_number
+        - clear
+        - set_null

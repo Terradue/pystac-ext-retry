@@ -12,10 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-site_name: PySTAC implementation of the STAC Retry Extension.
+site_name: PySTAC Retry Extension
 site_description: Python implementation of the STAC Retry Extension Specification.
-site_url: 
-repo_url: 
+site_url: https://terradue.github.io/pystac-ext-retry/
+repo_url: https://github.com/Terradue/pystac-ext-retry
 repo_name: pystac-ext-retry
 edit_uri: edit/main/docs/
 
@@ -30,7 +30,8 @@ nav:
   - How-to guides:
       - Overview: how-to/index.md
       - Install: how-to/install.md
-      - Use the CLI: how-to/use-cli.md
+      - Use and validate retry metadata: how-to/use-retry.md
+      - Testing and documentation: how-to/testing.md
   - Reference:
       - Overview: reference/index.md
       - API: reference/api.md
@@ -39,7 +40,7 @@ nav:
       - Architecture: explanation/architecture.md
 
 theme:
-  name: readthedocs
+  name: material
   features:
     - navigation.sections
     - navigation.indexes
@@ -51,9 +52,11 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
-          paths: [src]
+          # Collect the generated module directly; PySTAC owns the parent package.
+          paths: [src/pystac/extentions]
           options:
             docstring_style: google
+            show_root_full_path: false
             show_source: true
 
 markdown_extensions:

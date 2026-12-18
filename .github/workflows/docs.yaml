@@ -27,25 +27,20 @@ on:
     - README.md
     - docs/**
     - mkdocs.yaml
+    - pyproject.toml
+    - src/**
     - .github/**
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout master
+    - name: Checkout repository
       uses: actions/checkout@v7.0.1
     - name: Set up Python 3.x
       uses: actions/setup-python@v7.1.0
       with:
         python-version: 3.x
-    - run: >-
-        pip install
-        mkdocs==1.6.1
-        mkdocs-material==9.8.1
-        mkdocs-mermaid2-plugin==1.2.3
-        mkdocs-jupyter==0.27.0
-        legacy-cgi==2.6.4
-        "mkdocstrings[python]==1.0.8"
-        mkdocs-build-plantuml-plugin==2.1.0
-    - run: mkdocs gh-deploy --force
+    - run: pip install hatch==1.18.2
+    - run: hatch run docs:build
+    - run: hatch run docs:mkdocs gh-deploy --strict --force
